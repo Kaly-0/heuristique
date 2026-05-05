@@ -1,6 +1,6 @@
 import re
 import requests
-import urllib.request
+#import urllib.request
 
 #lecture_site = urllib.request.urlopen("https://www.cybermalveillance.gouv.fr")
 #contenu = lecture_site.read().decode('utf-8')
@@ -20,6 +20,14 @@ keywords = [
         "hébergeur"
         ]
 
+
+keywords_found = []
+
+for word in keywords:
+    if word in contenu:
+        keywords_found.append(word)
+
+    print("Mots trouvés :", keywords_found)
 
 def organisme(lecture_site, contenu):
 
