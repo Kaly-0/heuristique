@@ -6,6 +6,7 @@ import requests
 #contenu = lecture_site.read().decode('utf-8')
 
 url = "https://www.cybermalveillance.gouv.fr"
+url_faux = "https://www.cybermalveillance.faux.fr"
 reponse = requests.get(url)
 contenu = reponse.text.lower()
 
@@ -29,12 +30,20 @@ for word in keywords:
 
     print("Mots trouvés :", keywords_found)
 
-def organisme(lecture_site, contenu):
 
-    #nom_organisme = input("Quel est le nom de domaine de l'organisme publique? \n")
-    nom_organisme = lecture_site
+if ".gouv.fr" in url:
+    print("L'url se termine par .gouv.fr, le domaine appartient donc à un organisme publique.")
 
-    print(nom_organisme)
+else:
+    print("L'url ne se termine par .gouv.fr, le domaine n'appartient probabalement pas à un organisme publique.")
+
+
+
+def organisme(reponse, contenu):
+
+    nom_organisme = reponse
+
+    print("Test", nom_organisme)
 
     if nom_organisme.endswith(".gouv.fr"):
         print("Le domaine est bien un nom de domaine d'organisme publique")
@@ -48,6 +57,7 @@ def organisme(lecture_site, contenu):
     else:
         print("Ne fait pas parti d'un domaine d'organisme publique")
 
+    return nom_organisme
     
 
 
