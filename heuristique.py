@@ -7,6 +7,7 @@ import requests
 
 url = "https://www.cybermalveillance.gouv.fr"
 url_faux = "https://www.cybermalveillance.faux.fr"
+siret = "13002526500013"
 reponse = requests.get(url)
 contenu = reponse.text.lower()
 
@@ -45,6 +46,11 @@ else:
     print("Le contenu ne semble pas contenir de numéro de siret, le domaine n'appartient probablement pas à organisme publique")
 
 
+if siret in contenu:
+    print("siret trouvé")
+else:
+    print("siret non trouvé")
+
 def organisme(reponse, contenu):
 
     nom_organisme = reponse
@@ -63,5 +69,6 @@ def organisme(reponse, contenu):
     return nom_organisme
     
 
-
-
+#81.92.94.54 https://www.cybermalveillance.gouv.fr/
+#217.70.184.55 https://www.info.gouv.fr/
+#5.22.145.247 https://www.interieur.gouv.fr/
