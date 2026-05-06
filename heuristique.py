@@ -8,8 +8,14 @@ import whois
 #contenu = lecture_site.read().decode('utf-8')
 
 url = "https://www.cybermalveillance.gouv.fr"
+url_2 = "https://www.info.gouv.fr/"
+url_3 = "https://www.interieur.gouv.fr/"
+url_4 = "https://stackoverflow.com"
 url_faux = "https://www.cybermalveillance.faux.fr"
-reponse = requests.get(url)
+
+list_url = {url, url_2, url_3, url_4}
+for i in list_url:
+    reponse = requests.get(i)
 contenu = reponse.text.lower()
 
 #print(contenu)
@@ -34,6 +40,8 @@ for word in keywords:
     print("Mots trouvés :", keywords_found)
 
 
+for i in list_url:
+
 if ".gouv.fr" in url:
     print("L'url se termine par .gouv.fr, le domaine appartient donc à un organisme publique.")
 
@@ -42,7 +50,7 @@ else:
 
 
 if re.search(r"\b\d{14}\b", contenu):
-    print("Le contenu contient un numéro de siret, c'est bien un nom de domaine d'organisme publique")
+    print("Le contenu contient un numéro de siret")
 
 else:
     print("Le contenu ne semble pas contenir de numéro de siret, le domaine n'appartient probablement pas à organisme publique")
@@ -58,19 +66,22 @@ ip3 = socket.gethostbyname("www.interieur.gouv.fr")
 print("Adresse IP :", ip3)
 
 
-c = whois.whois(url)
-infos = whois.whois(url)
+infos_1 = whois.whois(url)
+print(infos_1)
 
-#print(c.expiration_data)
-#print(c.register)
-print(c.name_servers)
+infos_2 = whois.whois(url_2)
+print(infos_2)
 
-print(infos)
+infos_3 = whois.whois(url_3)
+print(infos_3)
 
 #if siret in contenu:
 #    print("siret trouvé")
 #else:
 #    print("siret non trouvé")
+
+
+
 
 
 def organisme(reponse, contenu):
