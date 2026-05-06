@@ -1,6 +1,7 @@
 import re
 import requests
 import socket
+import whois
 #import urllib.request
 
 #lecture_site = urllib.request.urlopen("https://www.cybermalveillance.gouv.fr")
@@ -56,6 +57,16 @@ print("Adresse IP :", ip2)
 ip3 = socket.gethostbyname("www.interieur.gouv.fr")
 print("Adresse IP :", ip3)
 
+
+c = whois.whois(url)
+infos = whois.whois(url)
+
+#print(c.expiration_data)
+#print(c.register)
+print(c.name_servers)
+
+print(infos)
+
 #if siret in contenu:
 #    print("siret trouvé")
 #else:
@@ -78,8 +89,4 @@ def organisme(reponse, contenu):
         print("Ne fait pas parti d'un domaine d'organisme publique")
 
     return nom_organisme
-    
 
-#81.92.94.54 https://www.cybermalveillance.gouv.fr/
-#217.70.184.55 https://www.info.gouv.fr/
-#5.22.145.247 https://www.interieur.gouv.fr/
