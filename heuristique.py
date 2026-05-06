@@ -10,7 +10,7 @@ url_faux = "https://www.cybermalveillance.faux.fr"
 reponse = requests.get(url)
 contenu = reponse.text.lower()
 
-print(contenu)
+#print(contenu)
 
 keywords = [
         "république française",
@@ -38,6 +38,12 @@ else:
     print("L'url ne se termine par .gouv.fr, le domaine n'appartient probabalement pas à un organisme publique.")
 
 
+if re.search(r"\b\d{14}\b", contenu):
+    print("Le contenu contient un numéro de siret, c'est bien un nom de domaine d'organisme publique")
+
+else:
+    print("Le contenu ne semble pas contenir de numéro de siret, le domaine n'appartient probablement pas à organisme publique")
+
 
 def organisme(reponse, contenu):
 
@@ -46,9 +52,6 @@ def organisme(reponse, contenu):
     print("Test", nom_organisme)
 
     if nom_organisme.endswith(".gouv.fr"):
-        print("Le domaine est bien un nom de domaine d'organisme publique")
-
-    if re.search(r"\b\d{14}\b"):
         print("Le domaine est bien un nom de domaine d'organisme publique")
         
     if keywords == True:
