@@ -1,5 +1,6 @@
 import re
 import requests
+import socket
 #import urllib.request
 
 #lecture_site = urllib.request.urlopen("https://www.cybermalveillance.gouv.fr")
@@ -7,7 +8,6 @@ import requests
 
 url = "https://www.cybermalveillance.gouv.fr"
 url_faux = "https://www.cybermalveillance.faux.fr"
-siret = "13002526500013"
 reponse = requests.get(url)
 contenu = reponse.text.lower()
 
@@ -20,6 +20,7 @@ keywords = [
         "service public",
         "directeur de la publication",
         "hébergeur"
+        "mentions légales"
         ]
 
 
@@ -46,10 +47,20 @@ else:
     print("Le contenu ne semble pas contenir de numéro de siret, le domaine n'appartient probablement pas à organisme publique")
 
 
-if siret in contenu:
-    print("siret trouvé")
-else:
-    print("siret non trouvé")
+ip = socket.gethostbyname("www.cybermalveillance.gouv.fr")
+print("Adresse IP :", ip)
+
+ip2 = socket.gethostbyname("www.info.gouv.fr")
+print("Adresse IP :", ip2)
+
+ip3 = socket.gethostbyname("www.interieur.gouv.fr")
+print("Adresse IP :", ip3)
+
+#if siret in contenu:
+#    print("siret trouvé")
+#else:
+#    print("siret non trouvé")
+
 
 def organisme(reponse, contenu):
 
