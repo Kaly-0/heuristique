@@ -125,17 +125,25 @@ def find_mentions_legales(contenus, driver):
     
     for url, contenu in contenus.items():
         if "mentions légales" in contenu:
-            print("Lien de mentions légales trouvé")
+            print(f"Lien de mentions légales trouvé pour {url}")
             
             driver.get(url + "/mentions-legales")
             contenu_de_mentions_légales = driver.page_source.lower()
+
+            sirets = re.findall(r"\b\d{14}\b", contenu_de_mentions_légales) 
+
+            if sirets: 
+                print(f"SIRET trouvé : {sirets} pour {url}") 
+            else:
+                print(f"Aucun SIRET pour {url}")
             
             for mot in infos_mentions:
                 if mot in contenu_de_mentions_légales:
-                    print(f"'{mot}' trouvé dans les mentions légales")
+                    print(f"'{mot}' trouvé dans les mentions légales de {url}")
+
                     
         else:
-            print("Pas de mentions légales trouvées")
+            print(f"Pas de mentions légales trouvées pour {url}")
 
 print("\n--- Mentions légales ---")
 find_mentions_legales(contenus, driver)
