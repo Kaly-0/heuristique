@@ -7,6 +7,9 @@ import whois
 #lecture_site = urllib.request.urlopen("https://www.cybermalveillance.gouv.fr")
 #contenu = lecture_site.read().decode('utf-8')
 
+lien_utilisateur = input("Entrez un lien à tester : ")
+
+
 url = "https://www.cybermalveillance.gouv.fr"
 url_2 = "https://www.info.gouv.fr"
 url_3 = "https://www.interieur.gouv.fr"
@@ -14,7 +17,7 @@ url_4 = "https://stackoverflow.com"
 url_5 = "https://service-public.gouv.fr"
 url_faux = "https://www.cybermalveillance.faux.fr"
 
-list_url = [url, url_2, url_3, url_4, url_5]
+list_url = [url, url_2, url_3, url_4, url_5, lien_utilisateur]
 
 contenus = {}
 for i in list_url:
@@ -92,7 +95,7 @@ look_for_ip(list_url)
 
 def find_logo(contenus):
     for url, contenu in contenus.items():
-        if "fr-logo" in contenu:
+        if re.search(r"fr-logo", contenu):
             print(f"Marianne et devise trouvées sur {url}")
         else:
             print(f"La Marianne et la devise n'ont pas été trouvées sur {url}")
