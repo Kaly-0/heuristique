@@ -11,9 +11,10 @@ url = "https://www.cybermalveillance.gouv.fr"
 url_2 = "https://www.info.gouv.fr"
 url_3 = "https://www.interieur.gouv.fr"
 url_4 = "https://stackoverflow.com"
+url_5 = "https://service-public.gouv.fr"
 url_faux = "https://www.cybermalveillance.faux.fr"
 
-list_url = [url, url_2, url_3, url_4]
+list_url = [url, url_2, url_3, url_4, url_5]
 
 contenus = {}
 for i in list_url:
@@ -37,12 +38,16 @@ keywords = [
 
 keywords_found = []
 
-for url, contenu in contenus.items():
-    for word in keywords:
-        if word in contenu:
-            if word not in keywords_found:
-                keywords_found.append(word)
-        print("Mots trouvés :", keywords_found)
+def look_for_keyword(keywords, keywords_found):
+    for url, contenu in contenus.items():
+        for word in keywords:
+            if word in contenu:
+                if word not in keywords_found:
+                    keywords_found.append(word)
+            print("Mots trouvés :", keywords_found)
+
+look_for_keyword(keywords, keywords_found)
+
 
 def terminologie(list_url):
     for i in list_url:
@@ -66,14 +71,33 @@ def research_siret(contenus):
 research_siret(contenus)
 
 
-ip = socket.gethostbyname("www.cybermalveillance.gouv.fr")
-print("Adresse IP :", ip)
+def look_for_ip(list_url):
+    ip = socket.gethostbyname("www.cybermalveillance.gouv.fr")
+    print(f"Adresse IP de {url} :", ip)
 
-ip2 = socket.gethostbyname("www.info.gouv.fr")
-print("Adresse IP :", ip2)
+    ip2 = socket.gethostbyname("www.info.gouv.fr")
+    print(f"Adresse IP de {url_2} :", ip2)
 
-ip3 = socket.gethostbyname("www.interieur.gouv.fr")
-print("Adresse IP :", ip3)
+    ip3 = socket.gethostbyname("www.interieur.gouv.fr")
+    print(f"Adresse IP de {url_3} :", ip3)
+
+    ip4 = socket.gethostbyname("www.stackoverflow.com")
+    print(f"Adresse IP de {url_4} :", ip4)
+
+    ip5 = socket.gethostbyname("www.service-public.gouv.fr")
+    print(f"Adresse IP de {url_5} :", ip5)
+
+look_for_ip(list_url)
+
+
+def find_logo(contenus):
+    for url, contenu in contenus.items():
+        if "fr-logo" in contenu:
+            print(f"Marianne et devise trouvées sur {url}")
+        else:
+            print(f"La Marianne et la devise n'ont pas été trouvées sur {url}")
+
+find_logo(contenus)
 
 
 #infos_1 = whois.whois(url)
